@@ -1,0 +1,51 @@
+@font-face {
+  font-family: 'Brittany Signature';
+  src: url('./fonts/BrittanySignature.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-cream: #f2eae1;
+  --navy-black: #1d263b;
+  --rust-accent: #c84e3a;
+  --script-font: 'Brittany Signature', cursive;
+  --body-font: 'Montserrat', sans-serif;
+  --main-red: #C84E3A;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--navy-black);
+  font-family: var(--body-font);
+  margin: 0;
+}
+
+/* The Names Header */
+.names-header {
+  color: var(--rust-accent);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* The Date & Location Line */
+.details-line {
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--navy-black); /* Optional thin divider */
+  display: inline-block;
+  padding-top: 10px;
+}
+
+/* RSVP Input Fields */
+input[type="text"], textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--navy-black);
+  font-family: var(--body-font);
+  padding: 10px 0;
+  width: 100%;
+}

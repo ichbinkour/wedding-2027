@@ -1,0 +1,222 @@
+.header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px 24px;
+  background-color: inherit;
+  font-size: 0.75rem;
+  height: 100px;
+  color: var(--main-red);
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .header {
+    height: auto;
+    padding: 12px 16px;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px 18px;
+  }
+
+  .nav-item {
+    position: relative;
+    width: 100%;
+  }
+
+  .nav-item-lang {
+    position: static;
+    margin-left: auto;
+  }
+
+  .nav-link,
+  .nav-button {
+    display: block;
+    width: 100%;
+  }
+
+  .nav-submenu {
+    position: static;
+    display: block;
+    margin-top: 8px;
+    padding-left: 16px;
+    min-width: 100%;
+  }
+}
+
+.nav {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.nav-list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-item.has-submenu {
+  position: relative;
+}
+
+.nav-item.has-submenu > .nav-link::after,
+.nav-item.has-submenu > .nav-button::after {
+  content: "▾";
+  margin-left: 8px;
+  font-size: 0.7em;
+}
+
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 180px;
+  padding: 12px 16px;
+  list-style: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  z-index: 10;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
+.nav-submenu a,
+.nav-submenu button {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-submenu a:visited,
+.nav-submenu a:active,
+.nav-submenu a:focus,
+.nav-submenu a:hover,
+.nav-submenu button:focus,
+.nav-submenu button:active,
+.nav-submenu button:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-submenu a::selection,
+.nav-submenu button::selection {
+  background: transparent;
+  color: inherit;
+}
+
+.nav-item.has-submenu:hover .nav-submenu,
+.nav-item.has-submenu:focus-within .nav-submenu,
+.nav-item.has-submenu.open .nav-submenu {
+  display: flex;
+}
+
+@media (min-width: 901px) {
+  .nav-item.has-submenu.open .nav-submenu {
+    display: none;
+  }
+}
+
+.nav-item-lang {
+  position: absolute;
+  right: 0;
+  font-weight: 900;
+}
+
+.nav-link,
+.nav-button {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-button:hover {
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+.nav-button {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid rgba(17, 17, 17, 0.65);
+  border-radius: 4px;
+  background: rgba(17, 17, 17, 0.96);
+  color: #ffffff;
+  box-sizing: border-box;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nav-button--language {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.nav-button:hover,
+.nav-button:focus-visible {
+  opacity: 0.9;
+  outline: none;
+}
+
+.nav-button--language:hover,
+.nav-button--language:focus-visible {
+  opacity: 0.7;
+  outline: none;
+}
+
+nav a,
+.nav-button {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
