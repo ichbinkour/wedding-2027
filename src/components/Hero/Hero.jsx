@@ -1,4 +1,5 @@
 import React from 'react';
+
 import photoFrame from '../../photo_frame_Beth_val.png';
 
 import './Hero.css';

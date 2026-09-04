@@ -12,26 +12,26 @@
   color: #1D263B;
   line-height: 1.1;
   margin-bottom: 10px;
+  max-width: calc(100vw - 32px);
   z-index: 1;
   font-weight: lighter;
 }
 
 @media (max-width: 768px) {
   .save-the-date-title {
-    font-size: 4rem;
+    font-size: 13vw;
   }
 }
 
 .hero-photo-container {
   position: relative;
-  width: clamp(220px, 30vw, 520px);
-  max-width: 78vw;
+  width: 440px;
+  max-width: calc(100vw - 32px);
 }
 
 @media (max-width: 768px) {
   .hero-photo-container {
-    width: min(360px, 70vw);
-    max-width: 70vw;
+    width: calc(100vw - 32px);
   }
 }
 
@@ -75,4 +75,11 @@
   font-size: 2rem;
   line-height: 1.05;
   font-weight: 900;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .hero-date {
+    font-size: 1.6rem;
+  }
 }

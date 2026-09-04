@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import './Header.css';
-
-import axios from 'axios';
 
 function Header({ language, setLanguage, labels }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 900);
+
+  const headerLinks = [
+    { to: '/', label: labels.home },
+    { to: '/location', label: labels.location },
+    { to: '/what-to-do', label: labels.whattodo },
+    { to: '/timeline', label: labels.timeline },
+    { to: '/songs', label: labels.songs },
+    { to: '/faq', label: labels.faq },
+  ];
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 900);
@@ -18,18 +25,6 @@ function Header({ language, setLanguage, labels }) {
   }, []);
 
   const toggleLanguage = () => setLanguage(language === 'fr' ? 'en' : 'fr');
-  let headersList = [];
-  
-  axios.get('http://localhost:1337/api/sections', {
-    headers: {
-      Authorization: 'Bearer c03b7b8e1ef917ad90a7662faede355abd93e3457dba67f09d7b5bf4e7fb1b33e2954122b27b5b2ef367cf3396a69684132631e6878630f7ed65dae26263e88cc87b802c8d0cdf779a5f1b1c7354a51b53c3f9613e88b8daa021fec665aafa17b90470d16cbcfbbda21f8219167b22ecd3580b572452cde632efb8129ba9f225',
-    }
-  }).then(response => {
-    headersList = response.data.data;
-  }).catch(error => {
-    console.error('Error fetching sections:', error);
-  });
-
   const shouldShowMenu = !isMobile || isMenuOpen;
 
   return (
@@ -50,11 +45,17 @@ function Header({ language, setLanguage, labels }) {
         <ul
           className={`nav-list d-flex align-items-center justify-content-center gap-4 ${shouldShowMenu ? 'd-flex' : 'd-none'}`}
         >
-          <li className="nav-item"><Link to="/" className="nav-link">{labels.home}</Link></li>
-          <li className="nav-item"><Link to="/story" className="nav-link">{labels.ourStory}</Link></li>
-          <li className="nav-item"><Link to="/details" className="nav-link">{labels.details}</Link></li>
-          <li className="nav-item"><Link to="/registry" className="nav-link">{labels.registry}</Link></li>
-          <li className="nav-item"><Link to="/songs" className="nav-link">{labels.songs}</Link></li>
+          {headerLinks.map((link) => (
+            <li key={link.to} className="nav-item">
+              <NavLink
+                to={link.to}
+                className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
+                end={link.to === '/'}
+              >
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
           <li className="nav-item">
             <button type="button" className="nav-link btn btn-link" onClick={toggleLanguage}>
               {labels.languageToggle}

@@ -1,0 +1,85 @@
+.songs-heading {
+  margin: 1rem auto 3rem;
+  text-align: center;
+}
+
+.songs-heading h1 {
+  font-family: var(--script-font);
+  font-size: clamp(3.2rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+}
+
+.song-item .card-body {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.song-item .card-text {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.song-meta {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.song-likes {
+  font-weight: 600;
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.song-dislikes {
+  font-weight: 600;
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.song-like-button {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: #000;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 1rem;
+  justify-content: center;
+  min-height: 34px;
+  min-width: 34px;
+  opacity: 1;
+  padding: 0.35rem;
+  transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.song-item:hover .song-like-button,
+.song-item:focus-within .song-like-button {
+  opacity: 1;
+}
+
+.song-like-button:hover,
+.song-like-button:focus-visible,
+.song-like-button.is-selected {
+  background: #000;
+  color: #fff;
+  opacity: 1;
+}
+
+.song-like-button:disabled {
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  .song-like-button {
+    opacity: 1;
+  }
+}

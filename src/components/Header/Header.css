@@ -152,17 +152,38 @@
 .nav-link,
 .nav-button {
   text-decoration: none;
-  color: inherit;
+  color: var(--main-red) !important;
   font-weight: 900;
   cursor: pointer;
   text-transform: uppercase;
   transition: opacity 0.2s ease;
 }
 
+.nav-link:link,
+.nav-link:visited,
+.nav-link:hover,
+.nav-link:active,
+.nav-link:focus,
+.nav-link:focus-visible {
+  color: var(--main-red) !important;
+}
+
 .nav-link:hover,
 .nav-button:hover {
   text-decoration: none;
   opacity: 0.7;
+}
+
+.nav-link.is-active {
+  opacity: 1;
+}
+
+.nav-link.is-active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-top: 6px;
+  background-color: currentColor;
 }
 
 .nav-button {
