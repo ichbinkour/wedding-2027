@@ -47,6 +47,17 @@
   color: rgba(29, 38, 59, 0.55);
 }
 
+.page-songs .suggestion-form .button-updated {
+  background-color: transparent;
+  color: var(--main-red);
+}
+
+.page-songs .suggestion-form .button-updated:hover,
+.page-songs .suggestion-form .button-updated:focus-visible {
+  background-color: var(--main-red);
+  color: #fff;
+}
+
 .song-item .card-body {
   align-items: center;
   display: flex;
