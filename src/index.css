@@ -4,6 +4,8 @@
   font-weight: normal;
   font-style: normal;
   font-display: swap;
+  /* Let the cursive fallback render accented characters unsupported by this font. */
+  unicode-range: U+0000-007F;
 }
 
 :root {

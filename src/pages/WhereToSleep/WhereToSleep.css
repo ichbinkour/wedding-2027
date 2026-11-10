@@ -1,0 +1,175 @@
+.where-to-sleep-page {
+  color: var(--navy-black);
+  max-width: 1080px;
+}
+
+.where-to-sleep-header {
+  margin: 1rem auto 3rem;
+  max-width: 680px;
+  text-align: center;
+}
+
+.where-to-sleep-kicker {
+  color: var(--rust-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  margin: 0 0 0.9rem;
+  text-transform: uppercase;
+}
+
+.where-to-sleep-title {
+  font-family: var(--script-font);
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+}
+
+.where-to-sleep-intro {
+  line-height: 1.7;
+  margin: 1.25rem auto 0;
+  max-width: 540px;
+}
+
+.where-to-sleep-content {
+  margin: 0 auto;
+}
+
+.where-to-sleep-heading {
+  border-top: 1px solid rgba(29, 38, 59, 0.35);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  padding: 1.5rem 0 1rem;
+}
+
+.where-to-sleep-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.where-to-sleep-card {
+  background: #fffaf5;
+  border-left: 5px solid var(--rust-accent);
+  display: flex;
+  flex: 0 1 calc((100% - 3rem) / 3);
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.where-to-sleep-icon {
+  color: var(--rust-accent);
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 1.2rem;
+}
+
+.where-to-sleep-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.where-to-sleep-card-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.where-to-sleep-text {
+  flex: 1;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+
+.where-to-sleep-address {
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+}
+
+.where-to-sleep-link {
+  align-self: center;
+  align-items: center;
+  color: var(--navy-black);
+  display: inline-flex;
+  font-weight: 700;
+  gap: 0.4rem;
+  margin-top: auto;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.where-to-sleep-link-icon {
+  background-color: currentColor;
+  height: 1.25rem;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  width: 1.25rem;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+}
+
+.where-to-sleep-link-icon--airbnb {
+  mask-image: url('../../../public/icons/airbnb-flaticon.png');
+  -webkit-mask-image: url('../../../public/icons/airbnb-flaticon.png');
+}
+
+.where-to-sleep-link-icon--maps {
+  mask-image: url('../../../public/icons/maps-flaticon.png');
+  -webkit-mask-image: url('../../../public/icons/maps-flaticon.png');
+}
+
+.where-to-sleep-link:hover,
+.where-to-sleep-link:focus-visible,
+.where-to-sleep-card-title a:hover,
+.where-to-sleep-card-title a:focus-visible {
+  color: var(--rust-accent);
+}
+
+.where-to-sleep-icon-credit {
+  font-size: 0.75rem;
+  margin: 0.75rem 0 0;
+  text-align: right;
+}
+
+.where-to-sleep-icon-credit a {
+  color: inherit;
+}
+
+.where-to-sleep-icon-credit a:hover,
+.where-to-sleep-icon-credit a:focus-visible {
+  color: var(--rust-accent);
+}
+
+.where-to-sleep-tip {
+  line-height: 1.6;
+  margin: 2rem 0 0;
+  padding: 1rem 0 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .where-to-sleep-page {
+    max-width: 100%;
+  }
+
+  .where-to-sleep-header {
+    margin-top: 0;
+  }
+
+  .where-to-sleep-grid {
+    flex-direction: column;
+  }
+
+  .where-to-sleep-card {
+    flex-basis: 100%;
+  }
+}

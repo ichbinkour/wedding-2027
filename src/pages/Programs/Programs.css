@@ -1,0 +1,91 @@
+.program-page {
+  color: var(--navy-black);
+  max-width: 860px;
+}
+
+.program-heading {
+    margin: 1rem auto 3rem;
+    text-align: center;
+}
+
+.program-kicker {
+  color: var(--rust-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  margin: 0 0 0.9rem;
+  text-transform: uppercase;
+}
+
+.program-heading h1 {
+  font-family: var(--script-font);
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+}
+
+.program-heading .page-intro {
+  padding-top: 2rem;
+}
+
+.program-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.program-event {
+  max-width: 68%;
+  padding: 1.5rem 0;
+}
+
+.program-event:nth-child(odd) {
+  margin-right: auto;
+  text-align: left;
+}
+
+.program-event:nth-child(even) {
+  margin-left: auto;
+  text-align: right;
+}
+
+.program-time {
+  color: var(--rust-accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.program-event h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.45rem;
+}
+
+.program-event p {
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .program-page {
+    max-width: 100%;
+  }
+
+  .program-event {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .program-event:nth-child(even) {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .program-event h2 {
+    font-size: 1.05rem;
+  }
+}

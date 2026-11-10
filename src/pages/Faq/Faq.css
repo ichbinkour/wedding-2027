@@ -19,10 +19,14 @@
 
 .faq-heading h1 {
   font-family: var(--script-font);
-  font-size: clamp(3.2rem, 7vw, 5.5rem);
+  font-size: clamp(3.5rem, 8vw, 6rem);
   font-weight: 400;
   line-height: 1;
   margin: 0;
+}
+
+.faq-heading .page-intro {
+  margin-top: 2rem;
 }
 
 .faq-list {
@@ -31,48 +35,75 @@
 
 .faq-item {
   border-bottom: 1px solid rgba(29, 38, 59, 0.35);
-  padding: 0 0.4rem;
 }
 
-.faq-item summary {
+.faq-item-heading {
+  margin: 0;
+}
+
+.faq-question {
   align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
   cursor: pointer;
   display: flex;
   font-size: clamp(1rem, 2vw, 1.2rem);
   font-weight: 700;
   justify-content: space-between;
-  list-style: none;
   min-height: 74px;
-  padding: 1rem 0;
+  padding: 1rem 0.4rem;
+  text-align: left;
+  width: 100%;
 }
 
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::after {
+.faq-question::after {
   color: var(--rust-accent);
   content: '+';
   flex: 0 0 auto;
   font-size: 1.6rem;
   font-weight: 400;
   margin-left: 1rem;
+  transition: transform 380ms ease-in-out;
 }
 
-.faq-item[open] summary::after {
+.faq-item.is-open .faq-question::after {
   content: '−';
 }
 
-.faq-item summary:focus-visible {
+.faq-question:focus-visible {
   outline: 2px solid var(--rust-accent);
   outline-offset: 4px;
 }
 
-.faq-item p {
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 380ms ease-in-out, opacity 380ms ease-in-out;
+}
+
+.faq-item.is-open .faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-answer-content {
+  overflow: hidden;
+}
+
+.faq-answer p {
   line-height: 1.7;
   margin: -0.25rem 2.5rem 1.25rem 0;
   max-width: 680px;
   text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-question::after,
+  .faq-answer {
+    transition-duration: 0.01ms;
+  }
 }
 
 @media (max-width: 700px) {

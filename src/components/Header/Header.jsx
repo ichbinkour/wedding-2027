@@ -1,18 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import './Header.css';
 
-function Header({ language, setLanguage, labels }) {
+function Header() {
+  const { t, i18n } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 900);
 
   const headerLinks = [
-    { to: '/', label: labels.home },
-    { to: '/location', label: labels.location },
-    { to: '/what-to-do', label: labels.whattodo },
-    { to: '/timeline', label: labels.timeline },
-    { to: '/songs', label: labels.songs },
-    { to: '/faq', label: labels.faq },
+    { to: '/', label: t('home') },
+    { to: '/location', label: t('location') },
+    { to: '/what-to-do', label: t('whattodo') },
+    { to: '/program', label: t('program') },
+    { to: '/songs', label: t('songs') },
+    { to: '/sleep', label: t('whereToSleep') },
+    { to: '/faq', label: t('faq') },
   ];
 
   useEffect(() => {
@@ -24,7 +27,7 @@ function Header({ language, setLanguage, labels }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const toggleLanguage = () => setLanguage(language === 'fr' ? 'en' : 'fr');
+  const toggleLanguage = () => i18n.changeLanguage(i18n.resolvedLanguage === 'fr' ? 'en' : 'fr');
   const shouldShowMenu = !isMobile || isMenuOpen;
 
   return (
@@ -35,7 +38,7 @@ function Header({ language, setLanguage, labels }) {
             type="button"
             className="nav-toggle"
             aria-expanded={isMenuOpen}
-            aria-label="Toggle navigation"
+            aria-label={t('language.navigationMenu')}
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
             ☰
@@ -52,13 +55,13 @@ function Header({ language, setLanguage, labels }) {
                 className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
                 end={link.to === '/'}
               >
-                {link.label}
+                <span className="nav-link-text">{link.label}</span>
               </NavLink>
             </li>
           ))}
           <li className="nav-item">
             <button type="button" className="nav-link btn btn-link" onClick={toggleLanguage}>
-              {labels.languageToggle}
+              {t('languageToggle')}
             </button>
           </li>
         </ul>
