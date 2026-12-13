@@ -8,7 +8,7 @@ import Home from './pages/Home';
 import Details from './pages/Details/Details';
 import Location from './pages/Location/Location';
 import Faq from './pages/Faq/Faq';
-import Program from './pages/Programs/Programs';
+import Program from './pages/Program/Program';
 import Registry from './pages/Registry';
 import Songs from './pages/Songs/Songs';
 import WhatToDo from './pages/WhatToDo/WhatToDo';
@@ -28,7 +28,7 @@ function App() {
       <div className="App">
         <Header />
         <Routes>
-          <Route path="/" element={<Home title={t('heroTitle')} />} />
+          <Route path="/" element={<Home title="Bethany & Valentin" />} />
           <Route path="/details" element={<Details />} />
           <Route path="/location" element={<Location />} />
           <Route path="/what-to-do" element={<WhatToDo />} />

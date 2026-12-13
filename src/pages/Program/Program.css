@@ -4,7 +4,7 @@
 }
 
 .program-heading {
-    margin: 1rem auto 3rem;
+    margin: 1.25rem auto 0;
     text-align: center;
 }
 
@@ -26,7 +26,11 @@
 }
 
 .program-heading .page-intro {
-  padding-top: 2rem;
+  margin-top: 4em;
+  max-width: 100%;
+  text-align: center;
+  font-style: italic;
+  white-space: pre-line;
 }
 
 .program-list {
@@ -36,18 +40,10 @@
 }
 
 .program-event {
-  max-width: 68%;
+  /* max-width: 68%; */
+  margin-inline: auto;
   padding: 1.5rem 0;
-}
-
-.program-event:nth-child(odd) {
-  margin-right: auto;
   text-align: left;
-}
-
-.program-event:nth-child(even) {
-  margin-left: auto;
-  text-align: right;
 }
 
 .program-time {
@@ -77,11 +73,6 @@
 
   .program-event {
     max-width: 100%;
-    text-align: left;
-  }
-
-  .program-event:nth-child(even) {
-    margin-left: 0;
     text-align: left;
   }
 

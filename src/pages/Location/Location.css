@@ -3,15 +3,16 @@
   color: var(--navy-black);
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 100px);
-  height: calc(100svh - 100px);
+  height: auto;
   max-width: none;
-  min-height: 0;
+  min-height: calc(100vh - 100px);
+  min-height: calc(100svh - 100px);
   padding-bottom: clamp(0.5rem, 1.5vh, 1.25rem) !important;
   width: 100%;
 }
 
 .location-heading {
+  padding-bottom: 4em;
   flex: 0 0 auto;
   margin: 0 auto clamp(0.75rem, 2vh, 1.5rem);
   max-width: 680px;
@@ -43,13 +44,78 @@
   max-width: 440px;
 }
 
+.location-hometown {
+  flex: 0 0 auto;
+  margin: 0 auto clamp(2rem, 5vh, 4rem);
+  max-width: 1080px;
+  width: 100%;
+}
+
+.location-hometown-title {
+  color: var(--rust-accent);
+  font-family: var(--body-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  margin: 0 0 1.5rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hometown-cards {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.hometown-card {
+  background: #fffaf5;
+  border: 1px solid rgba(29, 38, 59, 0.1);
+  border-left: 4px solid var(--rust-accent);
+}
+
+.hometown-copy {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.hometown-copy h3 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 0.65rem;
+}
+
+.hometown-subtitle {
+  color: var(--rust-accent);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.hometown-description,
+.hometown-anecdote p {
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hometown-anecdote {
+  background: rgba(242, 234, 225, 0.75);
+  border-left: 3px solid var(--rust-accent);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+}
+
 .location-layout {
   align-items: stretch;
   display: grid;
   flex: 1 1 auto;
   gap: clamp(0.75rem, 2vw, 1.5rem);
   grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  height: clamp(24rem, 55vh, 40rem);
+  margin: 0 auto;
+  max-width: 1080px;
   min-height: 0;
+  width: 100%;
 }
 
 .venue-panel {
@@ -238,18 +304,21 @@
 
 @media (max-width: 700px) {
   .location-page {
-    height: calc(100vh - 64px);
-    height: calc(100svh - 64px);
+    min-height: calc(100vh - 64px);
+    min-height: calc(100svh - 64px);
   }
 
   .location-heading {
+    padding-bottom: 4em !important;
     margin-top: 0;
   }
 
   .location-layout {
+    flex: 0 0 auto;
     gap: 0.65rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 0.75fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(18rem, 42vh);
+    height: auto;
   }
 
   .venue-panel {

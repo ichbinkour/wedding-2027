@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { useTranslation } from 'react-i18next';
 import './Faq.css';
 
@@ -23,9 +24,6 @@ function Faq() {
     <main className="faq-page container py-5">
       <header className="faq-heading">
         <h1>{t('faqTitle')}</h1>
-        <p className="page-intro">
-          {t('faqIntro')}
-        </p>
       </header>
 
       <section className="faq-list" aria-label={t('faqTitle')}>
@@ -56,7 +54,7 @@ function Faq() {
                 aria-hidden={!isOpen}
               >
                 <div className="faq-answer-content">
-                  <p>{answer}</p>
+                  <ReactMarkdown>{answer}</ReactMarkdown>
                 </div>
               </div>
             </article>

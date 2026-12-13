@@ -1,9 +1,11 @@
 import React from 'react';
+import ReactMarkdown from 'react-markdown';
 import { useTranslation } from 'react-i18next';
-import './Programs.css';
+import './Program.css';
 
 function Program() {
   const { t } = useTranslation();
+  // TODO: Update list of events with good ones.
   const todos = t('programPage.events', { returnObjects: true });
 
   const getTimeInMinutes = (timeValue) => {
@@ -46,8 +48,12 @@ function Program() {
           return (
             <li className="program-event" key={todo.id || index}>
               {time && <time className="program-time">{time}</time>}
-              <h2>{title}</h2>
-              {text && <p>{typeof text === 'string' ? text : JSON.stringify(text)}</p>}
+              <h2>
+                <ReactMarkdown components={{ p: 'span' }}>
+                  {String(title)}
+                </ReactMarkdown>
+              </h2>
+              {text && <ReactMarkdown>{typeof text === 'string' ? text : JSON.stringify(text)}</ReactMarkdown>}
             </li>
           );
         })}

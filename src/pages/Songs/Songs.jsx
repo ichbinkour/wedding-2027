@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import './Songs.css';
 
 const SONGS_STORAGE_KEY = 'wedding-2027-local-songs-v1';
+const SONG_REQUESTS_API_URL = 'http://127.0.0.1:3001/api/song-requests';
 
 const createSongId = () => window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
 
@@ -16,26 +18,8 @@ const getStoredSongsData = () => {
   try {
     const storedData = JSON.parse(localStorage.getItem(SONGS_STORAGE_KEY) || '{}');
     const songIds = new Set();
-    const songs = Array.isArray(storedData.songs)
-      ? storedData.songs.map((song) => {
-        const existingId = song.id === null || song.id === undefined ? '' : String(song.id).trim();
-        let id = existingId;
-        if (!id || songIds.has(id)) {
-          const baseId = createSongId();
-          id = baseId;
-          let suffix = 1;
-          while (songIds.has(id)) {
-            id = `${baseId}-${suffix}`;
-            suffix += 1;
-          }
-        }
-        songIds.add(id);
-        return { ...song, id };
-      })
-      : [];
-
     return {
-      songs,
+      songs: [],
       likedSongs: Array.isArray(storedData.likedSongs) ? new Set(storedData.likedSongs.map(String)) : new Set(),
       dislikedSongs: Array.isArray(storedData.dislikedSongs) ? new Set(storedData.dislikedSongs.map(String)) : new Set(),
     };
@@ -49,6 +33,7 @@ function Songs() {
   const { t } = useTranslation();
   const [storedData, setStoredData] = useState(getStoredSongsData);
   const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     songTitle: '',
     artist: '',
@@ -56,6 +41,44 @@ function Songs() {
   });
   const [submitted, setSubmitted] = useState(false);
   const { songs, likedSongs, dislikedSongs } = storedData;
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchSongs = async () => {
+      try {
+        const response = await axios.get(SONG_REQUESTS_API_URL, { signal: controller.signal });
+        const data = response.data;
+        const fetchedSongs = Array.isArray(data) ? data : data.songs;
+        const songIds = new Set();
+        const normalizedSongs = (Array.isArray(fetchedSongs) ? fetchedSongs : []).map((song) => {
+          const existingId = song.id ?? song._id;
+          let id = existingId === null || existingId === undefined ? '' : String(existingId).trim();
+          if (!id || songIds.has(id)) {
+            const baseId = createSongId();
+            id = baseId;
+            let suffix = 1;
+            while (songIds.has(id)) {
+              id = `${baseId}-${suffix}`;
+              suffix += 1;
+            }
+          }
+          songIds.add(id);
+          return { ...song, id };
+        });
+
+        setStoredData((previousData) => ({ ...previousData, songs: normalizedSongs }));
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error('Unable to fetch songs:', error);
+          setSubmitError(t('songsPage.saveError'));
+        }
+      }
+    };
+
+    fetchSongs();
+    return () => controller.abort();
+  }, [t]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -68,7 +91,6 @@ function Songs() {
   const saveStoredData = (updatedData, successMessage) => {
     try {
       localStorage.setItem(SONGS_STORAGE_KEY, JSON.stringify({
-        ...updatedData,
         likedSongs: [...updatedData.likedSongs],
         dislikedSongs: [...updatedData.dislikedSongs],
       }));
@@ -134,35 +156,51 @@ function Songs() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError('');
     const normalizedTitle = normalizeSongField(formData.songTitle);
     const normalizedArtist = normalizeSongField(formData.artist);
     const alreadySuggested = songs.some((song) => (
       normalizeSongField(song.title) === normalizedTitle
       && normalizeSongField(song.artist) === normalizedArtist
     ));
-
+    
     if (alreadySuggested) {
       setSubmitError(t('songsPage.duplicateError'));
       return;
     }
 
-    const createdSong = {
-      id: createSongId(),
-      title: formData.songTitle,
-      artist: formData.artist,
-      submittedBy: formData.submittedBy.trim(),
-      likes: 0,
-      dislikes: 0,
-    };
-    const updatedData = {
-      ...storedData,
-      songs: [createdSong, ...songs],
-    };
+    setIsSubmitting(true);
+    try {
+      const response = await axios.post(SONG_REQUESTS_API_URL, {
+        title: normalizedTitle,
+        artist: normalizedArtist,
+        submittedBy: formData.submittedBy.trim(),
+      });
 
-    if (saveStoredData(updatedData, true)) {
-      setFormData({ songTitle: '', artist: '', submittedBy: '' });
+      const { song } = response.data;
+      const createdSong = {
+        ...song,
+        id: song.id || createSongId(),
+      };
+      const updatedData = {
+        ...storedData,
+        songs: [createdSong, ...songs],
+      };
+
+      if (saveStoredData(updatedData, true)) {
+        setFormData({ songTitle: '', artist: '', submittedBy: '' });
+      }
+    } catch (error) {
+      if (error.response?.status === 409) {
+        setSubmitError(t('songsPage.duplicateError'));
+        return;
+      }
+      console.error('Unable to submit song suggestion:', error);
+      setSubmitError(t('songsPage.saveError'));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -226,7 +264,7 @@ function Songs() {
             />
           </div>
 
-          <button type="submit" className="button-updated">
+          <button type="submit" className="button-updated" disabled={isSubmitting}>
             {t('submit')}
           </button>
         </form>

@@ -24,24 +24,68 @@
   font-weight: 400;
   line-height: 1;
   margin: 0;
+  color: var(--blue-black);
 }
 
-.where-to-sleep-intro {
-  padding-top: 3em;
-  line-height: 1.7;
-  margin: 1.25rem auto 0;
-  max-width: 540px;
+.where-to-sleep-email {
+  background: transparent;
+  border: 0;
+  color: var(--main-red);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.where-to-sleep-email:hover,
+.where-to-sleep-email:focus-visible {
+  color: var(--rust-accent);
+}
+
+.where-to-sleep-email:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.where-to-sleep-email:active {
+  color: var(--navy-black);
+}
+
+.where-to-sleep-email-text {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.where-to-sleep-email-icon {
+  display: inline-flex;
+  height: 1em;
+  margin-left: 0.3em;
+  vertical-align: text-bottom;
+  width: 1em;
+}
+
+.where-to-sleep-email-icon svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.where-to-sleep-copy-error {
+  color: var(--main-red);
+  display: block;
+  font-size: 0.9em;
+  margin-top: 0.4rem;
 }
 
 .where-to-sleep-content {
   margin: 0 auto;
+  padding-top: 1rem;
 }
 
 .where-to-sleep-heading {
-  border-top: 1px solid rgba(29, 38, 59, 0.35);
   font-size: 1.25rem;
   font-weight: 700;
-  margin: 0;
+  margin: 1.5rem 0 0;
   padding: 1.5rem 0 1rem;
 }
 
@@ -59,6 +103,30 @@
   flex: 0 1 calc((100% - 3rem) / 3);
   flex-direction: column;
   padding: 2rem;
+  text-align: left;
+}
+
+.where-to-sleep-card--info {
+  background: #e3f2fd;
+  border-left-color: var(--blue-black);
+  color: var(--blue-black);
+}
+
+.where-to-sleep-card--info .where-to-sleep-email {
+  color: inherit;
+}
+
+.where-to-sleep-card--info .where-to-sleep-email:hover,
+.where-to-sleep-card--info .where-to-sleep-email:focus-visible {
+  color: #356f9b;
+}
+
+.where-to-sleep-card--info .where-to-sleep-email:active {
+  color: #0e2e4a;
+}
+
+.where-to-sleep-card--info .where-to-sleep-copy-error {
+  color: inherit;
 }
 
 .where-to-sleep-icon {
@@ -96,7 +164,7 @@
 }
 
 .where-to-sleep-link {
-  align-self: center;
+  align-self: flex-start;
   align-items: center;
   color: var(--navy-black);
   display: inline-flex;
@@ -105,6 +173,10 @@
   margin-top: auto;
   text-decoration: none;
   transition: color 0.2s ease;
+}
+
+.where-to-sleep-maps-label {
+  color: var(--main-red);
 }
 
 .where-to-sleep-link-icon {
@@ -125,6 +197,7 @@
 }
 
 .where-to-sleep-link-icon--maps {
+  background-color: var(--main-red);
   mask-image: url('../../../public/icons/maps-flaticon.png');
   -webkit-mask-image: url('../../../public/icons/maps-flaticon.png');
 }

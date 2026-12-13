@@ -6,7 +6,7 @@ import './Hero.css';
 
 const Hero = ({ title }) => {
   return (
-    <div className="hero">
+    <div className="hero py-2">
       <h1 className="save-the-date-title">{title}</h1>
       <div className="hero-photo-container">
         <img src={photoFrame} alt="Bethany and Valentin" className="hero-photo" />

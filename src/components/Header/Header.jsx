@@ -10,16 +10,20 @@ function Header() {
 
   const headerLinks = [
     { to: '/', label: t('home') },
-    { to: '/location', label: t('location') },
-    { to: '/what-to-do', label: t('whattodo') },
     { to: '/program', label: t('program') },
-    { to: '/songs', label: t('songs') },
+    { to: '/location', label: t('location') },
     { to: '/sleep', label: t('whereToSleep') },
+    // { to: '/songs', label: t('songs') }, // TODO: Add it back when the songs page is ready
+    { to: '/what-to-do', label: t('whattodo') },
     { to: '/faq', label: t('faq') },
   ];
 
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 900);
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 900;
+      setIsMobile(mobile);
+      if (!mobile) setIsMenuOpen(false);
+    };
 
     handleResize();
     window.addEventListener('resize', handleResize);
@@ -28,25 +32,31 @@ function Header() {
   }, []);
 
   const toggleLanguage = () => i18n.changeLanguage(i18n.resolvedLanguage === 'fr' ? 'en' : 'fr');
-  const shouldShowMenu = !isMobile || isMenuOpen;
-
   return (
-    <header className="header container-fluid">
+    <header className={`header container-fluid${isMobile && isMenuOpen ? ' header--menu-open' : ''}`}>
       <nav className="nav container d-flex justify-content-center align-items-center">
         {isMobile && (
           <button
             type="button"
             className="nav-toggle"
             aria-expanded={isMenuOpen}
+            aria-controls="site-navigation"
             aria-label={t('language.navigationMenu')}
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
-            ☰
+            <span className="nav-toggle-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
         )}
 
         <ul
-          className={`nav-list d-flex align-items-center justify-content-center gap-4 ${shouldShowMenu ? 'd-flex' : 'd-none'}`}
+          id="site-navigation"
+          className={`nav-list${isMobile ? ' nav-list--mobile' : ''}${isMobile && isMenuOpen ? ' is-open' : ''}`}
+          aria-hidden={isMobile && !isMenuOpen}
+          inert={isMobile && !isMenuOpen}
         >
           {headerLinks.map((link) => (
             <li key={link.to} className="nav-item">
@@ -54,6 +64,9 @@ function Header() {
                 to={link.to}
                 className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
                 end={link.to === '/'}
+                onClick={() => {
+                  if (isMobile) setIsMenuOpen(false);
+                }}
               >
                 <span className="nav-link-text">{link.label}</span>
               </NavLink>

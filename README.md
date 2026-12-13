@@ -7,6 +7,17 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 In the project directory, you can run:
 
+### `npm run server`
+
+Starts the MongoDB API on port 3000. Copy `.env.example` to `.env`, replace
+`MONGODB_URI` with a MongoDB connection string, then start this command and
+`npm start` in separate terminals. Since the API uses port 3000, run the React
+development server on another port (for example `PORT=3001 npm start`). The
+MongoDB database defaults to
+`wedding2027`; set `MONGODB_DB` to use another database. The MongoDB driver
+requires Node.js 20.19 or newer. Set `CORS_ORIGIN` to the exact frontend origin
+when it is not one of the local development origins in `.env.example`.
+
 ### `npm start`
 
 Runs the app in the development mode.\
@@ -14,10 +25,6 @@ Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
-
-### `npm run dev`
-
-Runs the Vite development server.
 
 ### `npm test`
 
@@ -50,7 +57,8 @@ French and English translations are maintained in [src/i18n.js](./src/i18n.js).
 
 Details page content is stored in [src/data/content.js](./src/data/content.js).
 
-Song suggestions and votes are saved in the visitor's browser, so they are not shared across devices.
+Song suggestions are saved in MongoDB. Vote selections and counts are still
+stored in the visitor's browser.
 
 ## Learn More
 

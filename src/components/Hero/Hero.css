@@ -1,4 +1,5 @@
 .hero {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,9 +10,7 @@
 .save-the-date-title {
   font-family: var(--script-font);
   font-size: clamp(3.5rem, 8vw, 6rem);
-  color: #1D263B;
   line-height: 1;
-  margin: 0;
   max-width: calc(100vw - 32px);
   z-index: 1;
   font-weight: 400;
@@ -25,7 +24,8 @@
 
 @media (max-width: 768px) {
   .hero-photo-container {
-    width: calc(100vw - 32px);
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -64,6 +64,15 @@
   text-align: center;
 }
 
+.page-home {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
 .hero-date {
   width: 100%;
   font-size: 2rem;
@@ -75,5 +84,20 @@
 @media (max-width: 400px) {
   .hero-date {
     font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-home {
+    align-items: flex-start;
+    padding-top: 16px;
+  }
+
+  .page-home .hero {
+    padding-block: 0 !important;
+  }
+
+  .save-the-date-title {
+    margin: 0 0 4px;
   }
 }

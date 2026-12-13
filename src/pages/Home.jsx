@@ -1,11 +1,11 @@
 import React from 'react';
 import Hero from '../components/Hero/Hero';
 
-function Home({ heroTitle }) {
+function Home() {
   return (
-    <div className="page-home">
-      <Hero title={heroTitle} />
-    </div>
+    <main className="page-home">
+      <Hero title="Bethany & Valentin" />
+    </main>
   );
 }
 

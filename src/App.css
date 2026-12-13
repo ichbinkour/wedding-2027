@@ -1,6 +1,9 @@
 .App {
+  display: flex;
+  flex-direction: column;
   text-align: center;
   min-height: 100vh;
+  min-height: 100svh;
   width: 100%;
   box-sizing: border-box;
   background-color: #F2EAE1;
@@ -9,7 +12,7 @@
 
 .page-intro {
   line-height: 1.7;
-  margin: 2rem auto 0;
+  margin: .4em auto 0;
   max-width: 540px;
 }
 
@@ -36,4 +39,20 @@
 .button-updated:focus-visible {
   color: var(--background-color, #F2EAE1);
   background-color: var(--main-red);
+}
+
+@media (max-width: 700px) {
+  .App > main,
+  .App > .page-details,
+  .App > .page-registry {
+    padding-inline: 24px;
+  }
+
+  .App > .header {
+    padding-inline: 24px;
+  }
+
+  .App > .what-to-do-page {
+    width: 100%;
+  }
 }

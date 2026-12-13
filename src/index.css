@@ -1,18 +1,8 @@
-@font-face {
-  font-family: 'Brittany Signature';
-  src: url('./fonts/BrittanySignature.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-  /* Let the cursive fallback render accented characters unsupported by this font. */
-  unicode-range: U+0000-007F;
-}
-
 :root {
   --bg-cream: #f2eae1;
-  --navy-black: #1d263b;
+  --navy-black: #0a2564;
   --rust-accent: #c84e3a;
-  --script-font: 'Brittany Signature', cursive;
+  --script-font: 'Alex Brush', cursive;
   --body-font: 'Montserrat', sans-serif;
   --main-red: #C84E3A;
 }
@@ -27,6 +17,7 @@ body {
 /* The Names Header */
 .names-header {
   color: var(--rust-accent);
+  font-family: var(--script-font);
   text-transform: uppercase;
   letter-spacing: 4px;
   font-size: 1.5rem;
