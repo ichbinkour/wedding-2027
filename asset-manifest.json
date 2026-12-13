@@ -1,0 +1,21 @@
+{
+  "files": {
+    "main.css": "/static/css/main.6601d787.css",
+    "main.js": "/static/js/main.66398651.js",
+    "static/js/453.cc320676.chunk.js": "/static/js/453.cc320676.chunk.js",
+    "static/media/photo_frame_Beth_val.png": "/static/media/photo_frame_Beth_val.de52d5f46f94d0d39f12.png",
+    "static/media/ribeauville.jpg": "/static/media/ribeauville.d59192c306cc0d82aea7.jpg",
+    "static/media/massif-du-hohneck-benoit-facchi.jpg": "/static/media/massif-du-hohneck-benoit-facchi.e6482eb2d0e9884b4ee3.jpg",
+    "static/media/lac_gerarmer.jpg": "/static/media/lac_gerarmer.4a9993074913042ddfed.jpg",
+    "static/media/airbnb-flaticon.png": "/static/media/airbnb-flaticon.842021961f47426e8e77.png",
+    "static/media/maps-flaticon.png": "/static/media/maps-flaticon.64cdcb0ef97818161310.png",
+    "index.html": "/index.html",
+    "main.6601d787.css.map": "/static/css/main.6601d787.css.map",
+    "main.66398651.js.map": "/static/js/main.66398651.js.map",
+    "453.cc320676.chunk.js.map": "/static/js/453.cc320676.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6601d787.css",
+    "static/js/main.66398651.js"
+  ]
+}
