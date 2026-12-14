@@ -17,7 +17,6 @@ const normalizeSongField = (value) => String(value || '')
 const getStoredSongsData = () => {
   try {
     const storedData = JSON.parse(localStorage.getItem(SONGS_STORAGE_KEY) || '{}');
-    const songIds = new Set();
     return {
       songs: [],
       likedSongs: Array.isArray(storedData.likedSongs) ? new Set(storedData.likedSongs.map(String)) : new Set(),

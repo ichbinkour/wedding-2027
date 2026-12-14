@@ -15,7 +15,7 @@ import WhatToDo from './pages/WhatToDo/WhatToDo';
 import WhereToSleep from './pages/WhereToSleep/WhereToSleep';
 
 function App() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const language = i18n.resolvedLanguage || 'fr';
 
   useEffect(() => {
