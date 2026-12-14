@@ -17,7 +17,7 @@ function Location() {
   const embeddedMapUrl = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
 
   useEffect(() => {
-    if (isEnglish) return undefined;
+    // if (isEnglish) return undefined;
 
     const mapFrame = mapFrameRef.current;
     const handleMapError = () => {

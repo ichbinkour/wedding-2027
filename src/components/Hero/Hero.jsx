@@ -4,7 +4,7 @@ import photoFrame from '../../photo_frame_Beth_val.png';
 
 import './Hero.css';
 
-const Hero = ({ title }) => {
+const Hero = ({ title = "Bethany & Valentin" }) => {
   return (
     <div className="hero py-2">
       <h1 className="save-the-date-title">{title}</h1>

@@ -28,15 +28,15 @@ function App() {
       <div className="App">
         <Header />
         <Routes>
-          <Route path="wedding-2027/" element={<Home title="Bethany & Valentin" />} />
-          <Route path="wedding-2027/details" element={<Details />} />
-          <Route path="wedding-2027/location" element={<Location />} />
-          <Route path="wedding-2027/what-to-do" element={<WhatToDo />} />
-          <Route path="wedding-2027/questions" element={<Faq />} />
-          <Route path="wedding-2027/program" element={<Program />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/details" element={<Details />} />
+          <Route path="/location" element={<Location />} />
+          <Route path="/what-to-do" element={<WhatToDo />} />
+          <Route path="/sleep" element={<WhereToSleep />} />
+          <Route path="/questions" element={<Faq />} />
+          <Route path="/program" element={<Program />} />
           <Route path="/registry" element={<Registry />} />
           <Route path="/songs" element={<Songs />} />
-          <Route path="/sleep" element={<WhereToSleep />} />
         </Routes>
       </div>
     </Router>

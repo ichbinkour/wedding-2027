@@ -15,7 +15,7 @@ function Header() {
     { to: '/sleep', label: t('whereToSleep') },
     // { to: '/songs', label: t('songs') }, // TODO: Add it back when the songs page is ready
     { to: '/what-to-do', label: t('whattodo') },
-    { to: '/faq', label: t('faq') },
+    { to: '/questions', label: t('faq') },
   ];
 
   useEffect(() => {
